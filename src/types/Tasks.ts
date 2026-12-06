@@ -3,6 +3,6 @@ export interface Task {
     title: string;
     description: string;
     dueDate: string;
-    priority: "low" | "medium" | "high";
-    status:"Todo" | "In Progress" | "Done";
+    priority: "Low" | "Medium" | "High";
+    status:"To do" | "In Progress" | "Completed";
 }

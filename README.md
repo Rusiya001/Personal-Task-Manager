@@ -71,6 +71,11 @@ The required 250–400-word reflection will be written after implementation.
 
 ChatGPT has been used to interpret the coursework requirements and
 help plan the application.
+- when getting help planninh the application I asked how to structure the folder.
 - Got help from ChatGPT to understand how HashRouter works when implementing ReactRouters.
 - Used AI to generate the 10 tasks for the project.
 - There was an error where the tasks did not load therfore used AI to find what the error was.
+- Got an explanation on what lighthouse is and how to use it.
+- ChatGPT helped identify a mismatch between the task types and JSON value. I had added done in Tasks.ts instead of completed which i added in the JSON.
+- Got an explanation on Zustand, regarding on how and where to use it.
+- ChatGPT explained the existing npm run lint command and suggested using it to check for potential code issues during development.

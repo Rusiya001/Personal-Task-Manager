@@ -135,12 +135,14 @@ select:focus-visible {
     padding: 24px 0;
   }
 
-  button.button {
+}
+
+button.button {
   border: none;
   cursor: pointer;
 }
 
-}
+
 .task-list {
   list-style: none;
   padding: 0;

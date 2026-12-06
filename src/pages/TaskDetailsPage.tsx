@@ -1,58 +1,31 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import TaskCard from "../components/TaskCard";
-import { getTaskById } from "../services/TaskService";
-import type { Task } from "../types/Tasks";
+import { useTaskStore } from "../store/useTaskStore";
 
 function TaskDetailsPage() {
   const { id } = useParams();
 
-  const [task, setTask] = useState<Task | undefined>(undefined);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [retryCount, setRetryCount] = useState(0);
+  const tasks = useTaskStore((state) => state.tasks);
+  const status = useTaskStore((state) => state.status);
+  const error = useTaskStore((state) => state.error);
+  const loadTasks = useTaskStore((state) => state.loadTasks);
+
+  const taskId = Number(id);
+  const validId = Number.isSafeInteger(taskId) && taskId > 0;
 
   useEffect(() => {
-    let cancelled = false;
-
-    async function loadTask() {
-      setLoading(true);
-      setError("");
-      setTask(undefined);
-
-      try {
-        const taskId = Number(id);
-
-        if (!Number.isInteger(taskId) || taskId < 1) {
-          return;
-        }
-
-        const loadedTask = await getTaskById(taskId);
-
-        if (!cancelled) {
-          setTask(loadedTask);
-        }
-      } catch {
-        if (!cancelled) {
-          setError("We could not load this task. Please try again.");
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
+    if (validId) {
+      void loadTasks();
     }
-
-    loadTask();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id, retryCount]);
+  }, [loadTasks, validId]);
 
   function retryLoading() {
-    setRetryCount(retryCount + 1);
+    void loadTasks();
   }
+
+  const task = tasks.find((task) => task.id === taskId);
+  const loading = status === "idle" || status === "loading";
 
   return (
     <section>
@@ -60,26 +33,43 @@ function TaskDetailsPage() {
 
       <h1 className="details-heading">Task details</h1>
 
-      {loading && <p role="status">Loading task...</p>}
+      {!validId && (
+        <div>
+          <h2>Task not found</h2>
+          <p>
+            The task ID is invalid. Please choose a task from the list.
+          </p>
+        </div>
+      )}
 
-      {!loading && error && (
+      {validId && loading && (
+        <p role="status">Loading task...</p>
+      )}
+
+      {validId && status === "error" && (
         <div>
           <p role="alert">{error}</p>
 
-          <button className="button" onClick={retryLoading}>
+          <button
+            type="button"
+            className="button"
+            onClick={retryLoading}
+          >
             Try again
           </button>
         </div>
       )}
 
-      {!loading && !error && !task && (
+      {validId && status === "success" && !task && (
         <div>
           <h2>Task not found</h2>
-          <p>This task does not exist. Return to the task list to choose another.</p>
+          <p>
+            This task does not exist. Please choose another task.
+          </p>
         </div>
       )}
 
-      {!loading && !error && task && (
+      {validId && status === "success" && task && (
         <TaskCard task={task} showDetailsLink={false} />
       )}
     </section>
