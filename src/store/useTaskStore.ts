@@ -1,12 +1,13 @@
 import {create} from 'zustand';
 import {getTasks} from "../services/TaskService";
-import type {Task} from "../types/Tasks";
+import type {Task, TaskInput} from "../types/Tasks";
 
 interface TaskStore {
     tasks: Task[];
     status: 'idle' | 'loading' | 'success' | 'error';
     error: string;
     loadTasks: () => Promise<void>;
+    addTask: (task: TaskInput) => void;
 }
 
 export const useTaskStore = create<TaskStore>()(
@@ -26,11 +27,42 @@ export const useTaskStore = create<TaskStore>()(
                 set({status: 'error', error: 'Failed to load tasks'});
             }
     }
+
+    function addTask(task: TaskInput) {
+        const currentState = get();
+        if(currentState.status !== 'success'){
+            throw new Error('Cannot add task when tasks are not loaded');
+        }
+
+        const currentTasks = currentState.tasks;
+
+        let highestId = 0;
+        for (const task of currentTasks) {
+            if (task.id > highestId) {
+                highestId = task.id;
+            }
+        }
+
+        const newTask: Task = {
+            id: highestId + 1,
+            title: task.title,
+            description: task.description,
+            dueDate: task.dueDate,
+            priority: task.priority,
+            status: task.status,
+        };
+
+        set({
+            tasks: [...currentTasks, newTask],
+        })
+    }
+
     return {
         tasks: [],
         status: 'idle',
         error: '',
         loadTasks: loadTasks,
+        addTask: addTask,
     };
 }    
 )

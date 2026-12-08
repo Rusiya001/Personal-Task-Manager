@@ -4,5 +4,6 @@ export interface Task {
     description: string;
     dueDate: string;
     priority: "Low" | "Medium" | "High";
-    status:"To do" | "In Progress" | "Completed";
+    status:"To Do" | "In Progress" | "Completed";
 }
+export type TaskInput = Omit<Task, "id">;

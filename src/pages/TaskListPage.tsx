@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import TaskCard from "../components/TaskCard";
 import { useTaskStore } from "../store/useTaskStore";
+import {Link} from "react-router-dom";
 
 function TaskListPage() {
   const tasks = useTaskStore((state) => state.tasks);
@@ -21,6 +22,9 @@ function TaskListPage() {
   return (
     <section>
       <h1>My tasks</h1>
+      <Link to="/tasks/new" className="button">
+        Add task
+      </Link>
 
       {loading && <p role="status">Loading tasks...</p>}
 

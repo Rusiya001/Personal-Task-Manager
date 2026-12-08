@@ -14,7 +14,7 @@ The application will help users create, organise and track personal tasks.
 
 ## Project Status
 
-Initial planning and project setup.
+Working on the CRUD features.
 
 ## Planned Features
 

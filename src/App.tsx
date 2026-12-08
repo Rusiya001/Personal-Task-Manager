@@ -5,6 +5,7 @@ import TrackListPage from "./pages/TaskListPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import LoginPage from "./pages/LoginPage";
 import TaskDetailsPage from "./pages/TaskDetailsPage";
+import AddTaskPage from "./pages/AddTaskPage";
 
 function App() {
   return (
@@ -16,6 +17,8 @@ function App() {
           <Route path="tasks/:id" element={<TaskDetailsPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
+          <Route path="tasks/new" element={<AddTaskPage />} />
+
         </Route>
       </Routes>
     </HashRouter>

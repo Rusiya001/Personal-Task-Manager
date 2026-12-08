@@ -195,3 +195,54 @@ button.button {
   white-space: nowrap;
   border: 0;
 }
+
+.task-form {
+  max-width: 640px;
+}
+
+.task-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-field {
+  margin-bottom: 24px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #687386;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #202735;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-error {
+  margin: 6px 0;
+  color: #b42318;
+}
+
+.button:disabled {
+  background: #596579;
+  cursor: not-allowed;
+}
