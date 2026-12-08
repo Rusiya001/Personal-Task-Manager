@@ -70,7 +70,13 @@ function TaskDetailsPage() {
       )}
 
       {validId && status === "success" && task && (
-        <TaskCard task={task} showDetailsLink={false} />
+        <div>
+            <TaskCard task={task} showDetailsLink={false} />
+
+          <Link to={"/tasks/" + taskId + "/edit"} className="button">
+            Edit task
+          </Link>
+          </div>
       )}
     </section>
   );

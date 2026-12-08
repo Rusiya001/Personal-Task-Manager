@@ -6,6 +6,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import LoginPage from "./pages/LoginPage";
 import TaskDetailsPage from "./pages/TaskDetailsPage";
 import AddTaskPage from "./pages/AddTaskPage";
+import EditTaskPage from "./pages/EditTaskPage";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
           <Route path="tasks/new" element={<AddTaskPage />} />
+          <Route path="tasks/:id/edit" element={<EditTaskPage />} />
 
         </Route>
       </Routes>

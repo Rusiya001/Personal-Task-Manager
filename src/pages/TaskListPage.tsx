@@ -22,7 +22,7 @@ function TaskListPage() {
   return (
     <section>
       <h1>My tasks</h1>
-      <Link to="/tasks/new" className="button">
+      <Link to="/tasks" className="button">
         Add task
       </Link>
 

@@ -8,6 +8,7 @@ interface TaskStore {
     error: string;
     loadTasks: () => Promise<void>;
     addTask: (task: TaskInput) => void;
+    updateTask: (id: number, task: TaskInput) => void;
 }
 
 export const useTaskStore = create<TaskStore>()(
@@ -57,12 +58,49 @@ export const useTaskStore = create<TaskStore>()(
         })
     }
 
+    function updateTask(id: number, task: TaskInput) {
+        const currentState = get();
+
+        if(currentState.status !== 'success'){
+            throw new Error('Cannot update task when tasks are not loaded');
+        }
+
+        const updatedTasks: Task[] = [];
+        let found = false;
+
+        for (const existingTask of currentState.tasks) {
+            if (existingTask.id === id) {
+                const updatedTask: Task = {
+                    id: existingTask.id,
+                    title: task.title,
+                    description: task.description,
+                    dueDate: task.dueDate,
+                    priority: task.priority,
+                    status: task.status,
+                };
+
+                updatedTasks.push(updatedTask);
+                found = true;
+            }else{
+                updatedTasks.push(existingTask);
+            }
+        }
+
+        if(!found){
+            throw new Error("Task not found");
+        }
+        set({
+            tasks: updatedTasks,
+        })
+    }
+
     return {
         tasks: [],
         status: 'idle',
         error: '',
         loadTasks: loadTasks,
         addTask: addTask,
+        updateTask: updateTask,
     };
 }    
 )
