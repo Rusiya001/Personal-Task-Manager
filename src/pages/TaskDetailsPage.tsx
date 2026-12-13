@@ -1,7 +1,8 @@
-import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import TaskCard from "../components/TaskCard";
 import { useTaskStore } from "../store/useTaskStore";
+
 
 function TaskDetailsPage() {
   const { id } = useParams();
@@ -10,6 +11,9 @@ function TaskDetailsPage() {
   const status = useTaskStore((state) => state.status);
   const error = useTaskStore((state) => state.error);
   const loadTasks = useTaskStore((state) => state.loadTasks);
+  const navigate = useNavigate();
+  const deleteTask = useTaskStore((state) => state.deleteTask);
+  const[deleteError, setDeleteError] = useState("");
 
   const taskId = Number(id);
   const validId = Number.isSafeInteger(taskId) && taskId > 0;
@@ -26,6 +30,23 @@ function TaskDetailsPage() {
 
   const task = tasks.find((task) => task.id === taskId);
   const loading = status === "idle" || status === "loading";
+
+  function handleDelete() {
+    const confirmed = window.confirm("Delete this task?");
+
+    if(!confirmed){
+      return;
+    }
+
+    setDeleteError("");
+
+    try{
+      deleteTask(taskId);
+      navigate("/tasks");
+    }catch{
+      setDeleteError("Failed to delete task. Please try again.");
+    }
+  }
 
   return (
     <section>
@@ -72,11 +93,25 @@ function TaskDetailsPage() {
       {validId && status === "success" && task && (
         <div>
             <TaskCard task={task} showDetailsLink={false} />
+            <div className="task-actions">
+              <Link to={"/tasks/" + taskId + "/edit"} className="button">
+                Edit task
+              </Link>
 
-          <Link to={"/tasks/" + taskId + "/edit"} className="button">
-            Edit task
-          </Link>
-          </div>
+              <button type="button" className="button button-delete" onClick={handleDelete}>
+              Delete task
+              </button>
+            </div>
+
+          {deleteError && (
+            <p className="field-error" role="alert">
+                {deleteError}
+            </p>
+          )}
+        
+        </div>
+
+          
       )}
     </section>
   );

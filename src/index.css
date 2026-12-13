@@ -246,3 +246,22 @@ button.button {
   background: #596579;
   cursor: not-allowed;
 }
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.task-actions .button {
+  margin-top: 0;
+}
+
+.button.button-delete {
+  background-color: #b42318;
+}
+
+.button.button-delete:hover {
+  background-color: #912018;
+}

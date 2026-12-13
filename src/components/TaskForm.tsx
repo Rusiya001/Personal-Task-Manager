@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { ChangeEvent, FocusEvent, FormEvent } from "react";
+import type { ChangeEvent, FocusEvent, SubmitEvent } from "react";
 import type { TaskInput } from "../types/Tasks";
 
 interface TaskFormProps {
   initialValues: TaskInput;
   submitLabel: string;
-  onSubmit: (task: TaskInput) => void | Promise<void>;
+  onSubmit: (task: TaskInput) => void;
 }
 
 interface FormErrors {
@@ -18,8 +18,6 @@ interface TouchedFields {
   title: boolean;
   description: boolean;
   dueDate: boolean;
-  priority: boolean;
-  status: boolean;
 }
 
 function TaskForm({
@@ -33,11 +31,8 @@ function TaskForm({
   title: false,
   description: false,
   dueDate: false,
-  priority: false,
-  status: false,
 });
 
-  const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
   function validateTask(values: TaskInput): FormErrors {
@@ -59,21 +54,10 @@ function TaskForm({
     errors.description = "The description must not exceed 500 characters.";
   }
 
-  if (values.dueDate === "") {
+   if (values.dueDate === "") {
     errors.dueDate = "Choose a due date.";
-  } else {
-    const date = new Date(values.dueDate);
-    const time = date.getTime();
-
-    if (Number.isNaN(time)) {
-      errors.dueDate = "Choose a valid date.";
-    } else {
-      const checkedDate = date.toISOString().slice(0, 10);
-
-      if (checkedDate !== values.dueDate) {
-        errors.dueDate = "Choose a valid date.";
-      }
-    }
+  } else if (Number.isNaN(new Date(values.dueDate).getTime())) {
+    errors.dueDate = "Choose a valid date.";
   }
 
   return errors;
@@ -101,9 +85,7 @@ function TaskForm({
   }
 
   function handleBlur(
-    event: FocusEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>
   ) {
     const name = event.target.name;
 
@@ -113,51 +95,46 @@ function TaskForm({
     }));
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  event.preventDefault();
 
-    setTouched({
-      title: true,
-      description: true,
-      dueDate: true,
-      priority: true,
-      status: true,
-    });
+  setTouched({
+    title: true,
+    description: true,
+    dueDate: true,
+  });
 
-    if (!valid || saving) {
-      return;
-    }
-
-    setSaving(true);
-    setSaveError("");
-
-    try {
-      const taskToSave: TaskInput = {
-        title: task.title.trim(),
-        description: task.description.trim(),
-        dueDate: task.dueDate,
-        priority: task.priority,
-        status: task.status,
-        };
-
-    await onSubmit(taskToSave);
-    } catch {
-      setSaveError("We could not save your task. Please try again.");
-    } finally {
-      setSaving(false);
-    }
+  if (!valid) {
+    return;
   }
+
+  setSaveError("");
+
+  try {
+    const taskToSave: TaskInput = {
+      title: task.title.trim(),
+      description: task.description.trim(),
+      dueDate: task.dueDate,
+      priority: task.priority,
+      status: task.status,
+    };
+
+    onSubmit(taskToSave);
+  } catch {
+    setSaveError("We could not save your task. Please try again.");
+  }
+}
 
   return (
     <form
       className="task-form"
       onSubmit={handleSubmit}
       noValidate
-      aria-busy={saving}
+      
     >
       <p>Fields marked * are required.</p>
 
-      <fieldset disabled={saving}>
+      <fieldset>
         <legend className="visually-hidden">Task information</legend>
 
         <div className="form-field">
@@ -283,9 +260,9 @@ function TaskForm({
       <button
         type="submit"
         className="button"
-        disabled={!valid || saving}
+        disabled={!valid}
       >
-        {saving ? "Saving..." : submitLabel}
+        {submitLabel}
       </button>
     </form>
   );

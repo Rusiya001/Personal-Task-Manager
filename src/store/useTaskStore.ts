@@ -9,6 +9,7 @@ interface TaskStore {
     loadTasks: () => Promise<void>;
     addTask: (task: TaskInput) => void;
     updateTask: (id: number, task: TaskInput) => void;
+    deleteTask: (id: number) => void;
 }
 
 export const useTaskStore = create<TaskStore>()(
@@ -94,6 +95,31 @@ export const useTaskStore = create<TaskStore>()(
         })
     }
 
+    function deleteTask(id: number) {
+        const currentState = get();
+
+        if(currentState.status !== 'success'){
+            throw new Error('Cannot delete task when tasks are not loaded');
+        }
+
+        const remainingTasks: Task[] = [];
+        let found = false;
+
+        for (const task of currentState.tasks) {
+            if (task.id === id) {
+                found = true;
+            }else{
+                remainingTasks.push(task);
+            }
+        }
+
+        if(!found){
+            throw new Error("Task not found");
+        }
+
+        set({tasks: remainingTasks,})
+    }
+
     return {
         tasks: [],
         status: 'idle',
@@ -101,6 +127,7 @@ export const useTaskStore = create<TaskStore>()(
         loadTasks: loadTasks,
         addTask: addTask,
         updateTask: updateTask,
+        deleteTask: deleteTask,
     };
 }    
 )
