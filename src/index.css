@@ -265,3 +265,24 @@ button.button {
 .button.button-delete:hover {
   background-color: #912018;
 }
+
+.logout-prompt {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.button-logout {
+    padding: 4px 10px;
+    background-color: transparent;
+    color: #b42318;
+    border: 1px solid #b42318;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button-logout:hover {
+    background-color: #fff1f0;
+}

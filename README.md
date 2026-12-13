@@ -71,7 +71,7 @@ The required 250–400-word reflection will be written after implementation.
 
 ChatGPT has been used to interpret the coursework requirements and
 help plan the application.
-- w=When getting help planning the application I asked how to structure the folders.
+- When getting help planning the application I asked how to structure the folders.
 - Got help from ChatGPT to understand how HashRouter works when implementing ReactRouters.
 - Used AI to generate the 10 tasks for the project.
 - There was an error where the tasks did not load therfore used AI to find what the error was.
@@ -80,3 +80,5 @@ help plan the application.
 - Got an explanation on Zustand, regarding on how and where to use it.
 - ChatGPT explained the existing npm run lint command and suggested using it to check for potential code issues during development.
 - Asked for guidance on task editing, including updating Zustand state. It provided explanations and example code for the Zustand updateTask function and keywords to use to write the code.
+- I asked ChatGPT to explain how simulated login would work in the Personal Task Manager and to help me plan the flow before implementation. We discussed validating demo credentials, storing a fake session token in Zustand, redirecting logged-out users to the login page when they try to open Tasks, and clearing the token on logout. This discussion influenced the design of the authentication flow.
+- I used ChatGPT to understand protected routes and plan the logout code. ChatGPT recommended conditional rendering to my code but it was too complex for me to understand and code by using protected routes so I kept the Log out button on the Login page because it was simpler to code and understand.

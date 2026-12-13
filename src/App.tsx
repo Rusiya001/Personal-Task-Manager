@@ -7,6 +7,7 @@ import LoginPage from "./pages/LoginPage";
 import TaskDetailsPage from "./pages/TaskDetailsPage";
 import AddTaskPage from "./pages/AddTaskPage";
 import EditTaskPage from "./pages/EditTaskPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -14,13 +15,14 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
-          <Route path="tasks" element={<TrackListPage />} />
-          <Route path="tasks/:id" element={<TaskDetailsPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
-          <Route path="tasks/new" element={<AddTaskPage />} />
-          <Route path="tasks/:id/edit" element={<EditTaskPage />} />
-
+          <Route element={<ProtectedRoute />}>
+            <Route path="tasks" element={<TrackListPage />} />
+            <Route path="tasks/:id" element={<TaskDetailsPage />} />
+            <Route path="tasks/new" element={<AddTaskPage />} />
+            <Route path="tasks/:id/edit" element={<EditTaskPage />} />
+          </Route>
         </Route>
       </Routes>
     </HashRouter>
