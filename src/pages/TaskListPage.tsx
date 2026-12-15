@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import TaskCard from "../components/TaskCard";
 import { useTaskStore } from "../store/useTaskStore";
 import {Link} from "react-router-dom";
+import LoadError from "../components/LoadError";
 
 function TaskListPage() {
   const tasks = useTaskStore((state) => state.tasks);
@@ -29,17 +30,7 @@ function TaskListPage() {
       {loading && <p role="status">Loading tasks...</p>}
 
       {status === "error" && (
-        <div>
-          <p role="alert">{error}</p>
-
-          <button
-            type="button"
-            className="button"
-            onClick={retryLoading}
-          >
-            Try again
-          </button>
-        </div>
+        <LoadError message={error} onRetry={retryLoading} />
       )}
 
       {status === "success" && tasks.length === 0 && (

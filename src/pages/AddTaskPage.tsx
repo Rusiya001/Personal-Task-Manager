@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import TaskForm from "../components/TaskForm";
 import { useTaskStore } from "../store/useTaskStore";
 import type { TaskInput } from "../types/Tasks";
+import LoadError from "../components/LoadError";
 
 function AddTaskPage() {
   const navigate = useNavigate();
@@ -49,17 +50,7 @@ function AddTaskPage() {
       )}
 
       {status === "error" && (
-        <div>
-          <p role="alert">{error}</p>
-
-          <button
-            type="button"
-            className="button"
-            onClick={retryLoading}
-          >
-            Try again
-          </button>
-        </div>
+        <LoadError message={error} onRetry={retryLoading} />
       )}
 
       {status === "success" && (
