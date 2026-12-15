@@ -36,7 +36,7 @@ function AddTaskPage() {
 
   return (
     <section>
-      <Link to="/tasks">Back to tasks</Link>
+      <Link to="/tasks" className="button button-secondary">Back to tasks</Link>
 
       <h1 className="details-heading">Add task</h1>
 

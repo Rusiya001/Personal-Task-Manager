@@ -35,7 +35,7 @@ function EditTaskPage() {
 
     return (
         <section>
-            <Link to="/tasks">Back to tasks</Link>
+            <Link to="/tasks" className="button button-secondary" >Back to tasks</Link>
             <h1 className="details-heading">Edit task</h1>
 
             {!validId && (
@@ -69,7 +69,7 @@ function EditTaskPage() {
                 <div>
                 <TaskForm key={task.id} initialValues={task} submitLabel="Update Task" onSubmit={handleUpdateTask} />
 
-                <Link to={"/tasks/" + task.id}>Cancel Editing</Link>
+                <Link to={"/tasks/" + task.id} className="button button-secondary" >Cancel Editing</Link>
                 </div>
             )}
 

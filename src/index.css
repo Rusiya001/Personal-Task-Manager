@@ -286,3 +286,12 @@ button.button {
 .button-logout:hover {
     background-color: #fff1f0;
 }
+
+.button.button-secondary {
+  background-color: #e5e7eb;
+  color: #202735;
+}
+
+.button.button-secondary:hover {
+  background-color: #d1d5db;
+}
