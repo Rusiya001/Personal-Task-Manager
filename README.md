@@ -14,7 +14,7 @@ The application will help users create, organise and track personal tasks.
 
 ## Project Status
 
-Working on the CRUD features.
+Finished testing
 
 ## Planned Features
 
@@ -52,8 +52,13 @@ has been configured.
 
 ## Testing
 
-Test instructions and coverage details will be added once testing
-is configured.
+The project uses Vitest and React Testing Library for component tests.
+The test configuration uses `happy-dom` to provide a browser-like environment
+and loads the `jest-dom` matchers through `src/setupTests.ts`.
+
+Run the tests from the project folder:
+`npm test`
+
 
 ## Screenshots
 
